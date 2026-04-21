@@ -3,16 +3,20 @@
 Full-stack Todo application using:
 - Angular
 - Spring Boot
-- Docker
 - nginx
+- Docker
 
-## Run locally
+## Features
+- Create todo
+- Read todos
+- Update todo
+- Delete todo
+- Toggle complete
+- In-memory storage
 
-Backend:
+## Local run
+
+### Backend
+```bash
+cd springboot-backend
 mvn spring-boot:run
-
-Frontend:
-ng serve
-
-## Run with Docker
-docker compose up --build

@@ -1,8 +1,18 @@
+# Angular
 node_modules/
 .angular/
 dist/
+coverage/
+
+# Spring Boot
 target/
+
+# IDE
 .vscode/
 .idea/
+
+# OS
 .DS_Store
+
+# Logs
 *.log
