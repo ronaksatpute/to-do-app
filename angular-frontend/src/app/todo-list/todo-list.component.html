@@ -1,0 +1,51 @@
+<div class="todo-container">
+  <h2>Todo App</h2>
+
+  <div class="add-row">
+    <input
+      type="text"
+      [ngModel]="newTitle()"
+      (ngModelChange)="updateTitle($event)"
+      placeholder="Enter a todo"
+    />
+    <button (click)="addTodo()">Add</button>
+  </div>
+
+  <div *ngIf="todos().length === 0" class="empty-state">
+    No todos yet.
+  </div>
+
+  <ul *ngIf="todos().length > 0" class="todo-list">
+    <li *ngFor="let todo of todos()" class="todo-item">
+      <input
+        type="checkbox"
+        [checked]="todo.completed"
+        (change)="toggleCompleted(todo)"
+      />
+
+      <div class="todo-text" *ngIf="editingTodoId() !== todo.id">
+        <span [class.completed]="todo.completed">
+          {{ todo.title }}
+        </span>
+      </div>
+
+      <div class="todo-edit" *ngIf="editingTodoId() === todo.id">
+        <input
+          type="text"
+          [ngModel]="editTitle()"
+          (ngModelChange)="updateEditTitle($event)"
+        />
+      </div>
+
+      <div class="actions" *ngIf="editingTodoId() !== todo.id">
+        <button (click)="startEdit(todo)">Edit</button>
+        <button (click)="deleteTodo(todo.id)">Delete</button>
+      </div>
+
+      <div class="actions" *ngIf="editingTodoId() === todo.id">
+        <button (click)="saveEdit(todo)">Save</button>
+        <button (click)="cancelEdit()">Cancel</button>
+      </div>
+    </li>
+  </ul>
+</div>
